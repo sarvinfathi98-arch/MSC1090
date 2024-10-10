@@ -12,3 +12,7 @@ for (div in divisions) {
   total_calls <- sum(data$Division == div)
   cat("    ", div, " -- ", total_calls, "\n")
 }
+
+# Part D: Calculate and print the number of service calls for dead animals on expressways
+dead_animal_calls <- sum(data$`Service.Request.Type` == "Dead Animal On Expressway")
+cat("The number of reports of a dead animal on an expressway is", dead_animal_calls, "\n")
