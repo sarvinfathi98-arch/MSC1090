@@ -10,12 +10,9 @@ create_population <- function(n) {
 }
 
 # Section 1B
-inherit_allele <- function(parent_row, p) {
-  # parent_row should be a row of the data frame generated in 1A
-  # parent_row$gene1 and parent_row$gene2 contain the alleles
-  
-  allele <- sample(c(parent_row$gene1, parent_row$gene2), size = 1, prob = c(p, 1 - p))
+inherit_allele <- function(p) {
+  # Use the sample function to randomly select between "A1" and "A2" based on probability p
+  allele <- sample(c("A1", "A2"), size = 1, prob = c(p, 1 - p))
   
   return(allele)
 }
-
