@@ -89,6 +89,7 @@ calculate_fractions <- function(population) {
   return(c(A1A1 = A1A1_fraction, A2A2 = A2A2_fraction, A1A2 = A1A2_fraction))
 }
 
+#Section 1E
 simulate_generations <- function(n, m) {
   # Create an initial heterozygous population of size n
   population <- create_population(n)
