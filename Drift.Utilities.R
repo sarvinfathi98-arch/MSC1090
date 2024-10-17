@@ -89,4 +89,33 @@ calculate_fractions <- function(population) {
   return(c(A1A1 = A1A1_fraction, A2A2 = A2A2_fraction, A1A2 = A1A2_fraction))
 }
 
+simulate_generations <- function(n, m) {
+  # Create an initial heterozygous population of size n
+  population <- create_population(n)
+  
+  # Initialize a list to store genotype fractions for each generation
+  genotype_fractions <- list()
+  
+  # Calculate fractions for the initial population
+  initial_fractions <- calculate_fractions(population)
+  genotype_fractions[[1]] <- initial_fractions
+  
+  # Simulate m generations
+  for (gen in 1:m) {
+    # Generate the next generation
+    population <- next_generation(population)
+    
+    # Calculate genotype fractions for the new generation
+    fractions <- calculate_fractions(population)
+    
+    # Store the fractions in the list
+    genotype_fractions[[gen + 1]] <- fractions
+  }
+  
+  # Convert the list of fractions to a data frame for better presentation
+  genotype_df <- do.call(rbind, genotype_fractions)
+  rownames(genotype_df) <- 0:m  # Label the rows as generation numbers
+  
+  return(genotype_df)
+}
 
