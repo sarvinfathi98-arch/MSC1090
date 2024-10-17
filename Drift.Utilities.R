@@ -64,3 +64,29 @@ next_generation <- function(population) {
   
   return(next_gen)
 }
+
+# Section 1D
+calculate_fractions <- function(population) {
+  # Count the occurrences of each genotype
+  total_individuals <- nrow(population)
+  
+  # Identify individuals with genotype A1A1
+  A1A1_count <- sum(population$gene1 == "A1" & population$gene2 == "A1")
+  
+  # Identify individuals with genotype A2A2
+  A2A2_count <- sum(population$gene1 == "A2" & population$gene2 == "A2")
+  
+  # Identify individuals with genotype A1A2 or A2A1 (they are considered the same)
+  A1A2_count <- sum((population$gene1 == "A1" & population$gene2 == "A2") |
+                    (population$gene1 == "A2" & population$gene2 == "A1"))
+  
+  # Calculate the fractions
+  A1A1_fraction <- A1A1_count / total_individuals
+  A2A2_fraction <- A2A2_count / total_individuals
+  A1A2_fraction <- A1A2_count / total_individuals
+  
+  # Return the fractions as a named vector
+  return(c(A1A1 = A1A1_fraction, A2A2 = A2A2_fraction, A1A2 = A1A2_fraction))
+}
+
+
