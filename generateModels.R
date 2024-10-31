@@ -1,3 +1,6 @@
+# Sarvin Fathi Daneshvar
+# Script to get the file name and task number from the terminal and execute
+
 # Load auxiliary functions
 source("Fitting.Utilities.R")
 
