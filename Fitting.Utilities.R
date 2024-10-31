@@ -1,3 +1,6 @@
+library(ggplot2)
+
+
 # Function to load data from the file and perform frequency analysis
 load_and_analyze_data <- function(file) {
   # Read file contents into a vector of strings
@@ -20,4 +23,16 @@ load_and_analyze_data <- function(file) {
   freq_df$Inv_Rank <- 1 / freq_df$Rank
   
   return(freq_df)
+}
+
+# Function to plot Frequency vs. Inv_Rank
+plot_scatter <- function(df) {
+  p <- ggplot(df, aes(x = Inv_Rank, y = Frequency)) +
+    geom_point(color = "blue") +
+    labs(title = "Scatter Plot of Frequency vs. Inverse Rank",
+         x = "Inverse Rank (1/Rank)",
+         y = "Frequency") +
+    theme_minimal()
+  
+  print(p)
 }

@@ -21,4 +21,9 @@ if (!(task %in% c(1, 2, 3))) {
 
 # Load and analyze data
 df <- load_and_analyze_data(file)
-print(df)
+
+# Plot the data to see if it is bivariate normal
+plot_scatter(df)
+
+# Based on visual examination, we conclude that data is not bivariate normal because it is not elliptical shape
+
