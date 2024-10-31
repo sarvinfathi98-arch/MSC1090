@@ -26,4 +26,25 @@ df <- load_and_analyze_data(file)
 plot_scatter(df)
 
 # Based on visual examination, we conclude that data is not bivariate normal because it is not elliptical shape
-
+# Perform the action specified by the second argument
+if (task == 1) {
+  # Task 1: Compute Spearman correlation and fit a linear model
+  cat("Performing spearman correlation as the data is not bivariate normal according to the visual inspection")
+  spearman_corr <- compute_spearman_correlation(df)
+  linear_model <- fit_linear_model(df)
+  plot_model(df, linear_model = linear_model)
+} else if (task == 2) {
+  # Task 2: Compute Spearman correlation and fit a quadratic model
+  cat("Performing spearman correlation as the data is not bivariate normal according to the visual inspection")
+  spearman_corr <- compute_spearman_correlation(df)
+  quadratic_model <- fit_quadratic_model(df)
+  plot_model(df, quadratic_model = quadratic_model)
+  
+} else if (task == 3) {
+  # Task 3: Compute Spearman correlation, fit both linear and quadratic models
+  cat("Performing spearman correlation as the data is not bivariate normal according to the visual inspection")
+  spearman_corr <- compute_spearman_correlation(df)
+  linear_model <- fit_linear_model(df)
+  quadratic_model <- fit_quadratic_model(df)
+  plot_model(df, linear_model = linear_model, quadratic_model = quadratic_model)
+}
