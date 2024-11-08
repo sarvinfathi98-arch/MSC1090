@@ -70,6 +70,3 @@ calculate_permutation_p_value <- function(data, m) {
   # Return the p-value
   return(p_value)
 }
-
-calculate_permutation_p_value(load_appendicitis_data("pediatric.appendicitis.small.csv"), 100)
-
