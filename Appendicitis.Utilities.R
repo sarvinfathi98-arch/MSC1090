@@ -45,9 +45,9 @@ perform_loocv <- function(data) {
 }
 
 
-calculate_permutation_p_value <- function(data, target_column, m) {
+calculate_permutation_p_value <- function(data, m) {
   # Calculate the average error on the original (unpermuted) data
-  original_error <- perform_loocv(data, target_column)
+  original_error <- perform_loocv(data)
   
   # Vector to store errors for each permutation
   permuted_errors <- numeric(m)
@@ -58,10 +58,10 @@ calculate_permutation_p_value <- function(data, target_column, m) {
     permuted_data <- data
     
     # Permute the target labels
-    permuted_data[[target_column]] <- sample(permuted_data[[target_column]])
+    permuted_data[["Diagnosis"]] <- sample(permuted_data[["Diagnosis"]])
     
     # Calculate the average error on the permuted dataset
-    permuted_errors[j] <- perform_loocv(permuted_data, target_column)
+    permuted_errors[j] <- perform_loocv(permuted_data)
   }
   
   # Calculate the p-value based on the formula
