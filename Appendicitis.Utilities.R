@@ -44,5 +44,32 @@ perform_loocv <- function(data) {
   return(average_error)
 }
 
-perform_loocv(load_appendicitis_data("pediatric.appendicitis.small.csv"))
+
+calculate_permutation_p_value <- function(data, target_column, m) {
+  # Calculate the average error on the original (unpermuted) data
+  original_error <- perform_loocv(data, target_column)
+  
+  # Vector to store errors for each permutation
+  permuted_errors <- numeric(m)
+  
+  # Perform m permutations
+  for (j in 1:m) {
+    # Copy the dataset
+    permuted_data <- data
+    
+    # Permute the target labels
+    permuted_data[[target_column]] <- sample(permuted_data[[target_column]])
+    
+    # Calculate the average error on the permuted dataset
+    permuted_errors[j] <- perform_loocv(permuted_data, target_column)
+  }
+  
+  # Calculate the p-value based on the formula
+  p_value <- (sum(permuted_errors <= original_error) + 1) / (m + 1)
+  
+  # Return the p-value
+  return(p_value)
+}
+
+calculate_permutation_p_value(load_appendicitis_data("pediatric.appendicitis.small.csv"), 100)
 
