@@ -1,7 +1,6 @@
 # Sarvin Fathi Daneshvar
 # Assignment 7 Analysis Script
 
-# Appendicitis.Analysis.R
 
 # Check if the user provided a file argument
 args <- commandArgs(trailingOnly = TRUE)
