@@ -36,6 +36,10 @@ action3_description <- "Action 3: Performs an ANOVA test to check if there is a 
 # Description for Action 4
 action4_description <- "Action 4: Performs a Chi-squared test to check if there is a significant relationship between 'Sex' and the 'Result_of_Treatment' (binary outcome)."
 
+# Description for Action 5
+action5_description <- "Action 5: Performs an ANCOVA test to check if 'Time to Treatment' is influenced by 'Area' and 'Number_of_Warts'. It controls for these continuous variables and examines their effects on the treatment time."
+
+
 
 
 
@@ -90,6 +94,12 @@ if(action == 1) {
   # Perform Chi-squared test
   chi_squared_sex_treatment(data)
   
+} else if(action == 5) {
+  cat("\n=== Action 5 Description ===\n")
+  cat(action5_description, "\n")
+  # Perform ANCOVA test
+  ancova_time_area_number(data)
+  
 } else {
-  stop("Invalid action. Only '1', '2', '3', and '4' are implemented.")
+  stop("Invalid action. Only '1', '2', '3', '4', and '5' are implemented.")
 }

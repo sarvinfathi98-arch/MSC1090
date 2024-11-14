@@ -94,7 +94,7 @@ anova_time_type <- function(data) {
 chi_squared_sex_treatment <- function(data) {
   # Create a contingency table between 'Sex' and 'Result_of_Treatment'
   contingency_table <- table(data$sex, data$Result_of_Treatment)
-  
+  print(contingency_table)
   # Perform Chi-squared test
   chi_result <- chisq.test(contingency_table)
   
@@ -112,4 +112,41 @@ chi_squared_sex_treatment <- function(data) {
   }
   
   cat("\n=== End of Action 4 ===\n")
+}
+
+
+# Function for Action 5: ANCOVA test to assess Time ~ Area + Number_of_Warts
+ancova_time_area_number <- function(data) {
+  # Ensure the columns are in the correct formats
+  data$Area <- as.numeric(data$Area)
+  data$Number_of_Warts <- as.numeric(data$Number_of_Warts)
+  
+  # Fit the ANCOVA model: Time ~ Area + Number_of_Warts
+  ancova_model <- aov(Time ~ Area + Number_of_Warts, data = data)
+  
+  # Display the summary of the ANCOVA model
+  model_summary <- summary(ancova_model)
+  print(model_summary)
+  
+  # Interpret the p-values
+  p_values <- model_summary[[1]]$`Pr(>F)`
+  cat("\n--- ANCOVA p-values ---\n")
+  cat(sprintf("p-value for Area: %.4f\n", p_values[1]))
+  cat(sprintf("p-value for Number_of_Warts: %.4f\n", p_values[2]))
+  
+  # Report if any p-value is significant
+  if(p_values[1] < 0.05) cat("Area has a significant impact on Time to Treatment.\n")
+  if(p_values[2] < 0.05) cat("Number of Warts has a significant impact on Time to Treatment.\n")
+  
+  # Conclusion based on p-values
+  cat("\n=== Conclusion ===\n")
+  if(p_values[1] < 0.05 & p_values[2] < 0.05) {
+    cat("Both Area and Number of Warts have a significant impact on Time to Treatment.\n")
+  } else if(p_values[1] < 0.05) {
+    cat("Area has a significant impact on Time to Treatment, but Number of Warts does not.\n")
+  } else if(p_values[2] < 0.05) {
+    cat("Number of Warts has a significant impact on Time to Treatment, but Area does not.\n")
+  } else {
+    cat("Neither Area nor Number of Warts have a significant impact on Time to Treatment.\n")
+  }
 }
