@@ -4,6 +4,10 @@ if(!require("readxl")) {
   library(readxl)
 }
 
+if(!require("caTools")) {
+  install.packages("caTools", repos = "https://cran.rstudio.com/")
+  library(caTools)
+}
 
 # Function to calculate summary for specified numeric columns
 summarize_numeric <- function(column) {
@@ -20,3 +24,68 @@ summarize_categorical <- function(column) {
   table(column, useNA = "ifany")
 }
 
+# Function to perform logistic regression and return summary statistics
+logistic_regression_predictor <- function(data) {
+  # Ensure 'Result_of_Treatment' exists and is a binary outcome
+  if(!("Result_of_Treatment" %in% colnames(data))) stop("Column 'Result_of_Treatment' is missing.")
+  data$Result_of_Treatment <- as.factor(data$Result_of_Treatment)
+  
+  # Split data into training (80%) and testing (20%) sets
+  set.seed(123)  # For reproducibility
+  split <- sample.split(data$Result_of_Treatment, SplitRatio = 0.8)
+  train_data <- subset(data, split == TRUE)
+  test_data <- subset(data, split == FALSE)
+  
+  # Train logistic regression model on training data
+  model_formula <- as.formula("Result_of_Treatment ~ .")
+  logistic_model <- glm(model_formula, data = train_data, family = "binomial")
+  
+  # Output model summary statistics, including p-values
+  cat("\n=== Logistic Regression Model Summary ===\n")
+  print(summary(logistic_model))
+  
+  # Extract p-values for each predictor
+  cat("\n--- P-values for Predictors ---\n")
+  p_values <- coef(summary(logistic_model))[, "Pr(>|z|)"]
+  for (name in names(p_values)) {
+    cat(sprintf("%s: %.4f\n", name, p_values[[name]]))
+  }
+  
+  # Predict on the test set and report accuracy
+  predictions <- predict(logistic_model, newdata = test_data, type = "response")
+  predicted_classes <- ifelse(predictions > 0.5, 1, 0)
+  accuracy <- mean(predicted_classes == test_data$Result_of_Treatment)
+  
+  cat("\n--- Test Set Accuracy ---\n")
+  cat(sprintf("Accuracy: %.2f%%\n", accuracy * 100))
+  
+  cat("\n=== End of Logistic Regression Summary ===\n")
+}
+
+# Function for ANOVA test between 'Type' of wart and 'Time' to treatment in success group
+anova_time_type <- function(data) {
+  # Filter for the success group (Result_of_Treatment == 1)
+  success_group <- subset(data, Result_of_Treatment == 1)
+  
+  # Ensure 'Type' is a factor and 'Time' is numeric
+  success_group$Type <- factor(success_group$Type, levels = c(1, 2, 3), labels = c("Common", "Plantar", "Both"))
+  success_group$Time <- as.numeric(success_group$Time)
+  
+  # Perform ANOVA to check for significant differences in Time based on Type of wart
+  anova_result <- aov(Time ~ Type, data = success_group)
+  
+  # Extract p-value from the ANOVA result
+  p_value <- summary(anova_result)[[1]]$`Pr(>F)`[1]
+  
+  # Report p-value and significance based on threshold
+  cat("\n=== ANOVA Test Result ===\n")
+  cat(sprintf("p-value: %.4f\n", p_value))
+  
+  if(p_value < 0.05) {
+    cat("There is a significant relationship between the 'Type' of wart and 'Time to Treatment' in the success group (p < 0.05).\n")
+  } else {
+    cat("There is no significant relationship between the 'Type' of wart and 'Time to Treatment' in the success group (p >= 0.05).\n")
+  }
+  
+  cat("\n=== End of Action 3 ===\n")
+}

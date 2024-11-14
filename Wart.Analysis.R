@@ -24,8 +24,21 @@ tryCatch({
   stop("Error reading Excel file. Ensure the file exists and is in the correct format.")
 })
 
+# Description for Action 1
+action1_description <- "Action 1: Summarizes the dataset by calculating basic statistics (mean, median, min, max) for numeric columns (age, time, number of warts, area, and induration diameter), and counts the occurrences of each class for categorical columns (sex, type, and result of treatment)."
+
+# Description for Action 2
+action2_description <- "Action 2: Performs logistic regression to predict the 'Result_of_Treatment' (binary outcome) based on all other features. The data is split into a training (80%) and testing (20%) set, and the model is trained on the training set. The results include p-values for predictors, and accuracy on the test set is reported."
+
+# Description for Action 3
+action3_description <- "Action 3: Performs an ANOVA test to check if there is a significant relationship between 'Type' of wart and 'Time to Treatment' in the success group (Result_of_Treatment = 1)."
+
+
+
+
 # Perform action 1: Summary statistics
 if(action == 1) {
+  cat(action1_description, "\n")
   cat("\n=== Summary of the Dataset ===\n")
   # Summarize based on column names
   numeric_columns <- c("age", "Time", "Number_of_Warts", "Area", "induration_diameter")
@@ -57,6 +70,17 @@ if(action == 1) {
   
   cat("\n=== End of Summary ===\n")
   
+} else if(action == 2) {
+  cat(action2_description, "\n")
+  # Perform logistic regression
+  logistic_regression_predictor(data)
+  
+} else if(action == 3) {
+  cat("\n=== Action 3 Description ===\n")
+  cat(action3_description, "\n")
+  # Perform ANOVA test
+  anova_time_type(data)
+  
 } else {
-  stop("Invalid action. Only '1' is implemented.")
+  stop("Invalid action. Only '1', '2', and '3' are implemented.")
 }
