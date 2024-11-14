@@ -33,6 +33,9 @@ action2_description <- "Action 2: Performs logistic regression to predict the 'R
 # Description for Action 3
 action3_description <- "Action 3: Performs an ANOVA test to check if there is a significant relationship between 'Type' of wart and 'Time to Treatment' in the success group (Result_of_Treatment = 1)."
 
+# Description for Action 4
+action4_description <- "Action 4: Performs a Chi-squared test to check if there is a significant relationship between 'Sex' and the 'Result_of_Treatment' (binary outcome)."
+
 
 
 
@@ -81,6 +84,12 @@ if(action == 1) {
   # Perform ANOVA test
   anova_time_type(data)
   
+} else if(action == 4) {
+  cat("\n=== Action 4 Description ===\n")
+  cat(action4_description, "\n")
+  # Perform Chi-squared test
+  chi_squared_sex_treatment(data)
+  
 } else {
-  stop("Invalid action. Only '1', '2', and '3' are implemented.")
+  stop("Invalid action. Only '1', '2', '3', and '4' are implemented.")
 }

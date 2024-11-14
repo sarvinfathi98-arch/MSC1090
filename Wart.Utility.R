@@ -89,3 +89,27 @@ anova_time_type <- function(data) {
   
   cat("\n=== End of Action 3 ===\n")
 }
+
+# Function for Chi-squared test between 'Sex' and 'Result_of_Treatment'
+chi_squared_sex_treatment <- function(data) {
+  # Create a contingency table between 'Sex' and 'Result_of_Treatment'
+  contingency_table <- table(data$sex, data$Result_of_Treatment)
+  
+  # Perform Chi-squared test
+  chi_result <- chisq.test(contingency_table)
+  
+  # Extract p-value from the Chi-squared test result
+  p_value <- chi_result$p.value
+  
+  # Report p-value and significance based on threshold
+  cat("\n=== Chi-squared Test Result ===\n")
+  cat(sprintf("p-value: %.4f\n", p_value))
+  
+  if(p_value < 0.05) {
+    cat("There is a significant relationship between 'Sex' and 'Treatment Success' (p < 0.05).\n")
+  } else {
+    cat("There is no significant relationship between 'Sex' and 'Treatment Success' (p >= 0.05).\n")
+  }
+  
+  cat("\n=== End of Action 4 ===\n")
+}
