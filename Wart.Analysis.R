@@ -1,8 +1,4 @@
-# Load necessary library
-if(!require("readxl")) {
-  install.packages("readxl", repos = "https://cran.rstudio.com/")
-  library(readxl)
-}
+source("Wart.Utility.R")
 
 # Retrieve command-line arguments
 args <- commandArgs(trailingOnly = TRUE)
@@ -28,15 +24,39 @@ tryCatch({
   stop("Error reading Excel file. Ensure the file exists and is in the correct format.")
 })
 
-# Perform actions based on the integer provided
-# 1 - Print summary statistics
-# 2 - Perform logistic regression (example on treatment result)
-# 3 - Generate age histogram
-# Add more cases as needed
-
+# Perform action 1: Summary statistics
 if(action == 1) {
-  # Summary statistics
-  print("Summary of the dataset:")
-  print(summary(data))
+  cat("\n=== Summary of the Dataset ===\n")
+  # Summarize based on column names
+  numeric_columns <- c("age", "Time", "Number_of_Warts", "Area", "induration_diameter")
+  categorical_columns <- c("sex", "Type", "Result_of_Treatment")
   
+  for(col_name in colnames(data)) {
+    cat("\n--- Column:", col_name, "---\n")
+    column <- data[[col_name]]
+    
+    if(col_name %in% numeric_columns) {
+      cat("Numeric Summary:\n")
+      summary <- summarize_numeric(column)
+      cat(sprintf("  Mean:    %.2f\n", summary$Mean))
+      cat(sprintf("  Median:  %.2f\n", summary$Median))
+      cat(sprintf("  Minimum: %.2f\n", summary$Minimum))
+      cat(sprintf("  Maximum: %.2f\n", summary$Maximum))
+      
+    } else if(col_name %in% categorical_columns) {
+      cat("Categorical Summary (Class Counts):\n")
+      counts <- summarize_categorical(column)
+      for(class_name in names(counts)) {
+        cat(sprintf("  %s: %d\n", class_name, counts[[class_name]]))
+      }
+      
+    } else {
+      cat("No summary available for this column.\n")
+    }
+  }
+  
+  cat("\n=== End of Summary ===\n")
+  
+} else {
+  stop("Invalid action. Only '1' is implemented.")
 }
