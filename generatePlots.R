@@ -1,3 +1,6 @@
+# Sarvin Fathi Daneshvar
+# Main script for Assignment 9
+
 source("Utility.R")
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -17,7 +20,6 @@ validate_plot_type(plot_type)
 
 # Read the file
 data <- read_excel(file_name)
-print(data)
 
 # Call the appropriate plotting function
 if (plot_type == "plot1") {
