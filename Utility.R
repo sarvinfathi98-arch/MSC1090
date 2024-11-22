@@ -50,7 +50,7 @@ plot1 <- function(data) {
   
   # Create plot
   p <- ggplot(data, aes(x = Area, y = Time)) +
-    geom_point(aes(color = "Data"), size = 2) +
+    geom_point(aes(color = "Data"), size = 1) +
     geom_line(data = pred1, aes(x = Area, y = Time, color = "Degree 1"), linewidth = 1) +
     geom_line(data = pred2, aes(x = Area, y = Time, color = "Degree 2"), linewidth = 1) +
     geom_line(data = pred3, aes(x = Area, y = Time, color = "Degree 3"), linewidth = 1) +
