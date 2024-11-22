@@ -1,3 +1,5 @@
+# Sarvin Fathi Daneshvar
+# Utility Script for Assignment 9
 # Load necessary library
 if(!require("readxl")) {
   install.packages("readxl", repos = "https://cran.rstudio.com/")
@@ -26,7 +28,7 @@ validate_plot_type <- function(plot_type) {
   }
 }
 
-
+# Function to explore the relation between Area and Time to treatment. Plots polynomials fit to data with different degrees. Limits area to below 100 to avoid outliers.
 plot1 <- function(data) {
   # Ensure required columns are present
   required_columns <- c("Time", "Area")
@@ -74,6 +76,7 @@ plot1 <- function(data) {
   ggsave("plot1.pdf", plot = p, width = 8, height = 6, dpi = 300, device = "pdf")
 }
 
+# Outlier that plots the area and number of warts for each class along with class centroids
 plot2 <- function(data) {
   # Ensure required columns are present
   required_columns <- c("Number_of_Warts", "Area", "Result_of_Treatment")
