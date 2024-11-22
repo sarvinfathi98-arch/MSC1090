@@ -75,5 +75,34 @@ plot1 <- function(data) {
 
 # Placeholder for Plot 2
 plot2 <- function(data) {
-  print("Functionality for Plot 2 goes here.")
+  # Ensure required columns are present
+  required_columns <- c("Number_of_Warts", "Area", "Result_of_Treatment")
+  if (!all(required_columns %in% colnames(data))) {
+    stop(paste("Error: Data is missing required columns:", 
+               paste(setdiff(required_columns, colnames(data)), collapse = ", ")))
+  }
+  
+  # Filter data: Remove rows with missing values and outliers (Area > 100)
+  data <- data[!is.na(data$Number_of_Warts) & !is.na(data$Area) & data$Area <= 100, ]
+  
+  # Convert Result_of_Treatment to a factor with proper labeling
+  data$Result_of_Treatment <- factor(data$Result_of_Treatment, levels = c(0, 1), labels = c("Failed", "Successful"))
+  
+  # Create scatter plot
+  p <- ggplot(data, aes(x = Number_of_Warts, y = Area, color = Result_of_Treatment)) +
+    geom_point(size = 3) +
+    scale_color_manual(values = c("Failed" = "red", "Successful" = "green")) +
+    labs(x = "Number of Warts", 
+         y = "Area (mm²)", 
+         color = "Treatment Result") +
+    theme_minimal(base_size = 14) +
+    theme(axis.text = element_text(size = 12),
+          axis.title = element_text(size = 14),
+          legend.title = element_text(size = 14),
+          legend.text = element_text(size = 12),
+          plot.margin = margin(10, 10, 10, 10)) +
+    coord_cartesian(expand = FALSE)  # Fill the plot area
+
+  # Save the plot as a PDF
+  ggsave("plot2.pdf", plot = p, width = 8, height = 6, dpi = 300, device = "pdf")
 }
