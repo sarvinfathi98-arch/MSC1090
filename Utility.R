@@ -82,12 +82,6 @@ plot2 <- function(data) {
                paste(setdiff(required_columns, colnames(data)), collapse = ", ")))
   }
   
-  # Load ggplot2 for advanced plotting
-  if (!require("ggplot2")) {
-    install.packages("ggplot2", dependencies = TRUE)
-    library(ggplot2)
-  }
-  
   # Filter data: Remove rows with missing values and outliers (Area > 100)
   data <- data[!is.na(data$Number_of_Warts) & !is.na(data$Area) & data$Area <= 100, ]
   
@@ -99,11 +93,13 @@ plot2 <- function(data) {
   
   # Create scatter plot with centroids
   p <- ggplot(data, aes(x = Number_of_Warts, y = Area, color = Result_of_Treatment)) +
-    geom_point(size = 3) +
+    geom_point(size = 2, aes(shape = "Data Points")) +  # Label data points
     scale_color_manual(values = c("Failed" = "red", "Successful" = "green")) +
     labs(x = "Number of Warts", 
          y = "Area (mm²)", 
-         color = "Treatment Result") +
+         color = "Treatment Result",
+         shape = "Legend") +
+    scale_shape_manual(values = c("Data Points" = 16)) +  # Use circles for data points
     theme_minimal(base_size = 14) +
     theme(axis.text = element_text(size = 12),
           axis.title = element_text(size = 14),
@@ -112,14 +108,12 @@ plot2 <- function(data) {
           plot.margin = margin(10, 10, 10, 10)) +
     coord_cartesian(expand = FALSE)  # Fill the plot area
   
-  # Add centroids to the plot
+  # Add centroids to the plot with a distinct shape and label
   p <- p + 
-    geom_point(data = centroids, aes(x = Number_of_Warts, y = Area, color = Result_of_Treatment), 
-               size = 5, shape = 8, stroke = 1.5)  # Larger, different shape for centroids
+    geom_point(data = centroids, aes(x = Number_of_Warts, y = Area, color = Result_of_Treatment, shape = "Centroid"), 
+               size = 2, stroke = 1.5) +  # Larger, different shape for centroids
+    scale_shape_manual(values = c("Data Points" = 16, "Centroid" = 3))  # Change shape for centroids
   
   # Save the plot as a PDF
   ggsave("plot2.pdf", plot = p, width = 8, height = 6, dpi = 300, device = "pdf")
-
-  # Display the plot in the R session
-  print(p)
 }
