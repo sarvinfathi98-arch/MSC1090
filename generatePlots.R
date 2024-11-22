@@ -1,7 +1,7 @@
 # Sarvin Fathi Daneshvar
 # Main script for Assignment 9
 
-source("Utility.R")
+source("plottingTools.R")
 
 args <- commandArgs(trailingOnly = TRUE)
 
