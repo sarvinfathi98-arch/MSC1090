@@ -9,6 +9,7 @@ if (!require("ggplot2")) {
   library(ggplot2)
 }
 
+
 # Function to validate file existence
 validate_file <- function(file_name) {
   if (!file.exists(file_name)) {
@@ -73,7 +74,6 @@ plot1 <- function(data) {
   ggsave("plot1.pdf", plot = p, width = 8, height = 6, dpi = 300, device = "pdf")
 }
 
-# Placeholder for Plot 2
 plot2 <- function(data) {
   # Ensure required columns are present
   required_columns <- c("Number_of_Warts", "Area", "Result_of_Treatment")
@@ -82,13 +82,22 @@ plot2 <- function(data) {
                paste(setdiff(required_columns, colnames(data)), collapse = ", ")))
   }
   
+  # Load ggplot2 for advanced plotting
+  if (!require("ggplot2")) {
+    install.packages("ggplot2", dependencies = TRUE)
+    library(ggplot2)
+  }
+  
   # Filter data: Remove rows with missing values and outliers (Area > 100)
   data <- data[!is.na(data$Number_of_Warts) & !is.na(data$Area) & data$Area <= 100, ]
   
   # Convert Result_of_Treatment to a factor with proper labeling
   data$Result_of_Treatment <- factor(data$Result_of_Treatment, levels = c(0, 1), labels = c("Failed", "Successful"))
   
-  # Create scatter plot
+  # Calculate centroids for each class using base R
+  centroids <- aggregate(cbind(Number_of_Warts, Area) ~ Result_of_Treatment, data = data, FUN = mean)
+  
+  # Create scatter plot with centroids
   p <- ggplot(data, aes(x = Number_of_Warts, y = Area, color = Result_of_Treatment)) +
     geom_point(size = 3) +
     scale_color_manual(values = c("Failed" = "red", "Successful" = "green")) +
@@ -102,7 +111,15 @@ plot2 <- function(data) {
           legend.text = element_text(size = 12),
           plot.margin = margin(10, 10, 10, 10)) +
     coord_cartesian(expand = FALSE)  # Fill the plot area
-
+  
+  # Add centroids to the plot
+  p <- p + 
+    geom_point(data = centroids, aes(x = Number_of_Warts, y = Area, color = Result_of_Treatment), 
+               size = 5, shape = 8, stroke = 1.5)  # Larger, different shape for centroids
+  
   # Save the plot as a PDF
   ggsave("plot2.pdf", plot = p, width = 8, height = 6, dpi = 300, device = "pdf")
+
+  # Display the plot in the R session
+  print(p)
 }
