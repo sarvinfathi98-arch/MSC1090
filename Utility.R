@@ -25,9 +25,52 @@ validate_plot_type <- function(plot_type) {
   }
 }
 
-# Placeholder for Plot 1
+
 plot1 <- function(data) {
-  print("Functionality for Plot 1 goes here.")
+  # Ensure required columns are present
+  required_columns <- c("Time", "Area")
+  if (!all(required_columns %in% colnames(data))) {
+    stop(paste("Error: Data is missing required columns:", 
+               paste(setdiff(required_columns, colnames(data)), collapse = ", ")))
+  }
+    
+  # Filter data: Remove rows with missing values and outliers (Area > 100)
+  data <- data[!is.na(data$Time) & !is.na(data$Area) & data$Area <= 100, ]
+  
+  # Fit polynomials
+  fit1 <- lm(Time ~ Area, data = data)
+  fit2 <- lm(Time ~ poly(Area, 2), data = data)
+  fit3 <- lm(Time ~ poly(Area, 3), data = data)
+  
+  # Create predictions for plotting
+  area_seq <- seq(min(data$Area), max(data$Area), length.out = 100)
+  pred1 <- data.frame(Area = area_seq, Time = predict(fit1, newdata = data.frame(Area = area_seq)))
+  pred2 <- data.frame(Area = area_seq, Time = predict(fit2, newdata = data.frame(Area = area_seq)))
+  pred3 <- data.frame(Area = area_seq, Time = predict(fit3, newdata = data.frame(Area = area_seq)))
+  
+  # Create plot
+  p <- ggplot(data, aes(x = Area, y = Time)) +
+    geom_point(aes(color = "Data"), size = 2) +
+    geom_line(data = pred1, aes(x = Area, y = Time, color = "Degree 1"), linewidth = 1) +
+    geom_line(data = pred2, aes(x = Area, y = Time, color = "Degree 2"), linewidth = 1) +
+    geom_line(data = pred3, aes(x = Area, y = Time, color = "Degree 3"), linewidth = 1) +
+    scale_color_manual(values = c("Data" = "black", 
+                                  "Degree 1" = "blue", 
+                                  "Degree 2" = "green", 
+                                  "Degree 3" = "red")) +
+    labs(x = "Area (mm²)", 
+         y = "Time (days)", 
+         color = "Legend") +
+    theme_minimal(base_size = 14) +
+    theme(axis.text = element_text(size = 12),
+          axis.title = element_text(size = 14),
+          legend.title = element_text(size = 14),
+          legend.text = element_text(size = 12),
+          plot.margin = margin(10, 10, 10, 10)) +
+    coord_cartesian(expand = FALSE)  # Fill the plot area
+
+  # Save the plot as a PDF
+  ggsave("plot1.pdf", plot = p, width = 8, height = 6, dpi = 300, device = "pdf")
 }
 
 # Placeholder for Plot 2
