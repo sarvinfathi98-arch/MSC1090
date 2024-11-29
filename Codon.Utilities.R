@@ -58,3 +58,54 @@ perform_pca <- function(data, percentage) {
   
   return(retained_model)
 }
+
+library(ggplot2)
+
+# Function to compute within-cluster sum of squares (WCSS)
+wcss <- function(data, centers) {
+  sum(sapply(1:nrow(data), function(i) {
+    cluster <- which.min(rowSums((t(centers) - data[i, ])^2))
+    sum((data[i, ] - centers[cluster, ])^2)
+  }))
+}
+
+# Cross-validation function
+kmeans_cv <- function(data, k, folds = 10) {
+  set.seed(123) # For reproducibility
+  n <- nrow(data)
+  fold_ids <- sample(rep(1:folds, length.out = n))
+  scores <- numeric(folds)
+  
+  for (fold in 1:folds) {
+    train <- data[fold_ids != fold, , drop = FALSE]
+    test <- data[fold_ids == fold, , drop = FALSE]
+    
+    # Train k-means on training data
+    kmeans_model <- kmeans(train, centers = k, nstart = 10)
+    
+    # Evaluate on test data
+    scores[fold] <- wcss(test, kmeans_model$centers)
+  }
+  
+  # Return average cross-validation score
+  return(mean(scores))
+}
+
+# Main function to perform 10-fold CV for k from 1 to 15
+kmeans_cv_plot <- function(data) {
+  k_values <- 1:15
+  cv_scores <- sapply(k_values, function(k) kmeans_cv(data, k))
+  
+  # Generate the plot
+  plot_data <- data.frame(k = k_values, score = cv_scores)
+  ggplot(plot_data, aes(x = k, y = score)) +
+    geom_line(color = "blue") +
+    geom_point(color = "red") +
+    labs(
+      title = "10-Fold Cross-Validation for k-Means Clustering",
+      x = "Number of Clusters (k)",
+      y = "Cross-Validation Score (WCSS)"
+    ) +
+    theme_minimal()
+}
+
