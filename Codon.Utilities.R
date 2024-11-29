@@ -26,3 +26,35 @@ cluster_preparation <- function(data_file) {
   return(result_data)
 }
 
+perform_pca <- function(data, percentage) {
+  # Ensure the percentage is within a valid range
+  if (percentage <= 0 || percentage > 1) {
+    stop("Percentage must be a value between 0 and 1.")
+  }
+  
+  # Perform PCA on the data
+  pca_model <- prcomp(data, scale. = TRUE)
+  
+  # Extract standard deviations of the principal components
+  sdevs <- pca_model$sdev
+  
+  # Determine the threshold for standard deviation
+  threshold <- sdevs[1] * percentage
+  
+  # Identify principal components meeting the threshold
+  retained_indices <- which(sdevs >= threshold)
+  
+  # Subset the PCA model to include only retained components
+  retained_model <- list(
+    sdev = sdevs[retained_indices],
+    rotation = pca_model$rotation[, retained_indices, drop = FALSE],
+    x = pca_model$x[, retained_indices, drop = FALSE],
+    center = pca_model$center,
+    scale = pca_model$scale
+  )
+  
+  # Add class attributes for compatibility
+  class(retained_model) <- "prcomp"
+  
+  return(retained_model)
+}
