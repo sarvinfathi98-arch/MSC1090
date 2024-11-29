@@ -146,18 +146,14 @@ analyze_clusters <- function(kmeans_model, targets) {
     return(c(Kingdom = max_kingdom, Percentage = percentage))
   })
 
-  print(cluster_summary)
-
-  # Extract and format results
+  # print(cluster_summary)
+  # print(colnames(cluster_summary)) 
+  # Extract and format results correctly
   for (i in 1:nrow(cluster_summary)) {
     cluster <- cluster_summary$Cluster[i]
-    kingdom <- cluster_summary$Kingdom[i][1]
-    percentage <- round(as.numeric(cluster_summary$Kingdom[i][2]), 2)
-    
-    # Fix: Explicitly extract the Kingdom and Percentage from the list returned by aggregate
-    kingdom <- kingdom[1]  # Extract the first element of the Kingdom result
-    percentage <- as.numeric(percentage[1])  # Ensure it's numeric
-    
+    kingdom <- cluster_summary$Kingdom[i, 1]
+    percentage <- as.numeric(cluster_summary$Kingdom[i, 2][1])
+    print(as.numeric(percentage))
     cat(sprintf(
       "Cluster %d: Kingdom '%s' represents %.2f%% of the cluster population.\n",
       cluster, kingdom, percentage
