@@ -1,3 +1,6 @@
+# Sarvin Fathi Daneshvar
+# Assignment 10 Utility script
+
 library(ggplot2)
 
 
@@ -65,10 +68,13 @@ perform_pca <- function(data, percentage) {
 
 # Function to compute within-cluster sum of squares (WCSS)
 wcss <- function(data, centers) {
-  sum(sapply(1:nrow(data), function(i) {
-    cluster <- which.min(rowSums((t(centers) - data[i, ])^2))
-    sum((data[i, ] - centers[cluster, ])^2)
-  }))
+  # For each point in the data, find the nearest center and compute WCSS
+  total_sum <- 0
+  for (i in 1:nrow(data)) {
+    distances <- apply(centers, 1, function(center) sum((data[i, ] - center)^2))
+    total_sum <- total_sum + min(distances) # Add the squared distance to the nearest center
+  }
+  return(total_sum)
 }
 
 # Cross-validation function
@@ -83,20 +89,28 @@ kmeans_cv <- function(data, k, folds = 10) {
     test <- data[fold_ids == fold, , drop = FALSE]
     
     # Train k-means on training data
-    kmeans_model <- kmeans(train, centers = k, nstart = 10)
+    kmeans_model <- kmeans(train, centers = k, nstart = 50)
     
-    # Evaluate on test data
+    # Evaluate on test data using WCSS
     scores[fold] <- wcss(test, kmeans_model$centers)
   }
   
   # Return average cross-validation score
-  return(mean(scores))
+  total_score <- 0
+  for (score in scores) {
+    total_score <- total_score + score
+  }
+  return(total_score / length(scores))
 }
 
 # Main function to perform 10-fold CV for k from 1 to 15
 kmeans_cv_plot <- function(data) {
   k_values <- 1:15
-  cv_scores <- sapply(k_values, function(k) kmeans_cv(data, k))
+  cv_scores <- numeric(length(k_values))
+  
+  for (k in k_values) {
+    cv_scores[k] <- kmeans_cv(data, k)
+  }
   
   # Generate the plot
   plot_data <- data.frame(k = k_values, score = cv_scores)
@@ -109,38 +123,4 @@ kmeans_cv_plot <- function(data) {
       y = "Cross-Validation Score (WCSS)"
     ) +
     theme_minimal()
-}
-
-
-analyze_clusters <- function(kmeans_model, targets) {
-  # Ensure input lengths match
-  if (length(kmeans_model$cluster) != length(targets)) {
-    stop("The length of the cluster assignments and the targets must match.")
-  }
-  
-  # Combine cluster assignments and targets into a data frame
-  cluster_data <- data.frame(
-    Cluster = kmeans_model$cluster,
-    Kingdom = targets
-  )
-  
-  # Calculate the most populous Kingdom for each cluster
-  cluster_summary <- aggregate(Kingdom ~ Cluster, data = cluster_data, function(kings) {
-    kingdom_counts <- table(kings)
-    max_kingdom <- names(kingdom_counts[which.max(kingdom_counts)])
-    max_count <- max(kingdom_counts)
-    percentage <- max_count / length(kings) * 100
-    return(c(Kingdom = max_kingdom, Percentage = percentage))
-  })
-  
-  # Extract and format results
-  for (i in 1:nrow(cluster_summary)) {
-    cluster <- cluster_summary$Cluster[i]
-    kingdom <- cluster_summary$Kingdom[i][1]
-    percentage <- round(as.numeric(cluster_summary$Kingdom[i][2]), 2)
-    cat(sprintf(
-      "Cluster %d: Kingdom '%s' represents %.2f%% of the cluster population.\n",
-      cluster, kingdom, percentage
-    ))
-  }
 }
