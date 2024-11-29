@@ -54,7 +54,6 @@ tryCatch({
   stop(paste("Error during k-Means clustering:", e$message))
 })
 
-print(kmeans_model)
 # Extract the 'Kingdom' column (targets)
 kingdom_targets <- prepared_data$Kingdom
 
