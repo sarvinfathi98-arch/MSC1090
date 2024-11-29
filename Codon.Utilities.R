@@ -1,3 +1,6 @@
+library(ggplot2)
+
+
 cluster_preparation <- function(data_file) {
   # Required codon columns
   codon_columns <- c("UUU", "UUC", "UUA", "UUG", "CUU", "CUC", "CUA", "CUG", 
@@ -59,7 +62,6 @@ perform_pca <- function(data, percentage) {
   return(retained_model)
 }
 
-library(ggplot2)
 
 # Function to compute within-cluster sum of squares (WCSS)
 wcss <- function(data, centers) {
