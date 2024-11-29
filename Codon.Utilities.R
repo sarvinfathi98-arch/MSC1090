@@ -109,3 +109,36 @@ kmeans_cv_plot <- function(data) {
     theme_minimal()
 }
 
+
+analyze_clusters <- function(kmeans_model, targets) {
+  # Ensure input lengths match
+  if (length(kmeans_model$cluster) != length(targets)) {
+    stop("The length of the cluster assignments and the targets must match.")
+  }
+  
+  # Combine cluster assignments and targets into a data frame
+  cluster_data <- data.frame(
+    Cluster = kmeans_model$cluster,
+    Kingdom = targets
+  )
+  
+  # Calculate the most populous Kingdom for each cluster
+  cluster_summary <- aggregate(Kingdom ~ Cluster, data = cluster_data, function(kings) {
+    kingdom_counts <- table(kings)
+    max_kingdom <- names(kingdom_counts[which.max(kingdom_counts)])
+    max_count <- max(kingdom_counts)
+    percentage <- max_count / length(kings) * 100
+    return(c(Kingdom = max_kingdom, Percentage = percentage))
+  })
+  
+  # Extract and format results
+  for (i in 1:nrow(cluster_summary)) {
+    cluster <- cluster_summary$Cluster[i]
+    kingdom <- cluster_summary$Kingdom[i][1]
+    percentage <- round(as.numeric(cluster_summary$Kingdom[i][2]), 2)
+    cat(sprintf(
+      "Cluster %d: Kingdom '%s' represents %.2f%% of the cluster population.\n",
+      cluster, kingdom, percentage
+    ))
+  }
+}
