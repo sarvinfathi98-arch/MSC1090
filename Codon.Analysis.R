@@ -34,7 +34,5 @@ tryCatch({
   stop(paste("Error during PCA:", e$message))
 })
   
-# Print results
-cat("PCA completed successfully.\n")
-cat("Number of retained principal components:", ncol(pca_model$rotation), "\n")
-cat("Retained standard deviations:\n", pca_model$sdev, "\n")
+# Transform the original features using the retained principal components
+transformed_data <- predict(pca_model, features)
