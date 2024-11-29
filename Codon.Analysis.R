@@ -36,3 +36,12 @@ tryCatch({
   
 # Transform the original features using the retained principal components
 transformed_data <- predict(pca_model, features)
+
+# Perform 10-fold cross-validation for k-means
+plot <- kmeans_cv_plot(transformed_data)
+# Save the plot
+ggsave("kmeans_cv_plot.pdf", plot = plot, width = 8, height = 6)
+cat("10-fold cross-validation plot saved as 'kmeans_cv_plot.png'.\n")
+
+# Based on the plot, using the ELBO method, we can conclude the the ideal number of clusters is 5
+ideal_k <- 5
