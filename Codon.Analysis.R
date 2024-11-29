@@ -38,10 +38,31 @@ tryCatch({
 transformed_data <- predict(pca_model, features)
 
 # Perform 10-fold cross-validation for k-means
-plot <- kmeans_cv_plot(transformed_data)
+#plot <- kmeans_cv_plot(transformed_data)
 # Save the plot
-ggsave("kmeans_cv_plot.pdf", plot = plot, width = 8, height = 6)
-cat("10-fold cross-validation plot saved as 'kmeans_cv_plot.png'.\n")
+#ggsave("kmeans_cv_plot.pdf", plot = plot, width = 8, height = 6)
+#cat("10-fold cross-validation plot saved as 'kmeans_cv_plot.png'.\n")
 
 # Based on the plot, using the ELBO method, we can conclude the the ideal number of clusters is 5
 ideal_k <- 5
+
+# Train a new k-Means model using the ideal number of clusters
+tryCatch({
+  set.seed(123) # For reproducibility
+  kmeans_model <- kmeans(transformed_data, centers = ideal_k, nstart = 10)
+}, error = function(e) {
+  stop(paste("Error during k-Means clustering:", e$message))
+})
+
+print(kmeans_model)
+# Extract the 'Kingdom' column (targets)
+kingdom_targets <- prepared_data$Kingdom
+
+# Analyze the clusters to determine the most populous Kingdom in each
+tryCatch({
+  analyze_clusters(kmeans_model, kingdom_targets)
+}, error = function(e) {
+  stop(paste("Error during cluster analysis:", e$message))
+})
+
+cat("Cluster analysis completed successfully.\n")
