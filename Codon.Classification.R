@@ -31,12 +31,6 @@ cat("Data has been split into training and testing sets.\n")
 
 decision_tree_results <- train_and_evaluate("Decision Tree", train_data, test_data, train_decision_tree)
 
-# Train kNN model with cross-validation
-train_knn <- function(train_data, k = 3) {
-  train_control <- trainControl(method = "cv", number = 5)
-  train(Kingdom ~ ., data = train_data, method = "knn", tuneGrid = data.frame(k = k), trControl = train_control)
-}
-
 knn_results <- train_and_evaluate("k-Nearest Neighbors (kNN)", train_data, test_data, train_knn)
 
 # Train SVM model

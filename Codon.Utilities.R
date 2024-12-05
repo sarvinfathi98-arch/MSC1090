@@ -76,4 +76,9 @@ train_decision_tree <- function(train_data) {
         tuneLength = 50)  # Allows tuning of the cp parameter
 }
 
+# Train kNN model with cross-validation
+train_knn <- function(train_data, k = 3) {
+  train_control <- trainControl(method = "cv", number = 5)
+  train(Kingdom ~ ., data = train_data, method = "knn", tuneGrid = data.frame(k = k), trControl = train_control)
+}
 
