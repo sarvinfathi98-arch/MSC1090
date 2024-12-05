@@ -16,18 +16,18 @@ data_preparation <- function(data_file) {
                      "AGG", "GAU", "GAC", "GAA", "GAG", "UAA", "UAG", "UGA")
   
   # Read the data file
-  _data <- read.csv(data_file, stringsAsFactors = FALSE)
+  tmp_data <- read.csv(data_file, stringsAsFactors = FALSE)
   
   # Check if the required columns exist in the data
   required_columns <- c(codon_columns, "Kingdom")
-  missing_columns <- setdiff(required_columns, colnames(data))
+  missing_columns <- setdiff(required_columns, colnames(tmp_data))
   if (length(missing_columns) > 0) {
     stop(paste("The following required columns are missing:", 
                paste(missing_columns, collapse = ", ")))
   }
   
   # Select only the required columns
-  result_data <- data[, required_columns]
+  result_data <- tmp_data[, required_columns]
   
   return(result_data)
 }
