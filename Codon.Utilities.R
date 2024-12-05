@@ -1,7 +1,20 @@
 # Sarvin Fathi Daneshvar
 # Assignment 11 Utility script
 
-library(ggplot2)
+# Function to check and install required packages
+check_and_install_packages <- function(packages) {
+  for (pkg in packages) {
+    if (!require(pkg, character.only = TRUE)) {
+      cat(paste("Package", pkg, "not found. Installing...\n"))
+      install.packages(pkg, dependencies = TRUE, repos = "https://cran.rstudio.com/")
+      library(pkg, character.only = TRUE)
+    }
+  }
+}
+
+# List of required packages
+required_packages <- c("caret", "rpart", "class", "e1071", "ggplot2")
+check_and_install_packages(required_packages)
 
 
 data_preparation <- function(data_file) {

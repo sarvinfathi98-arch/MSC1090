@@ -1,19 +1,5 @@
 source("Codon.Utilities.R")
 
-# Function to check and install required packages
-check_and_install_packages <- function(packages) {
-  for (pkg in packages) {
-    if (!require(pkg, character.only = TRUE)) {
-      cat(paste("Package", pkg, "not found. Installing...\n"))
-      install.packages(pkg, dependencies = TRUE, repos = "https://cran.rstudio.com/")
-      library(pkg, character.only = TRUE)
-    }
-  }
-}
-
-# List of required packages
-required_packages <- c("caret", "rpart", "class", "e1071")
-check_and_install_packages(required_packages)
 
 # Check if the command-line argument is provided
 args <- commandArgs(trailingOnly = TRUE)
