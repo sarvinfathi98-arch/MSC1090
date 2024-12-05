@@ -82,3 +82,9 @@ train_knn <- function(train_data, k = 3) {
   train(Kingdom ~ ., data = train_data, method = "knn", tuneGrid = data.frame(k = k), trControl = train_control)
 }
 
+# Train SVM model
+train_svm <- function(train_data) {
+  svm(Kingdom ~ ., data = train_data, kernel = "radial")
+}
+
+

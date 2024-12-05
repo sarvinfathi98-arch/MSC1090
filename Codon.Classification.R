@@ -33,11 +33,6 @@ decision_tree_results <- train_and_evaluate("Decision Tree", train_data, test_da
 
 knn_results <- train_and_evaluate("k-Nearest Neighbors (kNN)", train_data, test_data, train_knn)
 
-# Train SVM model
-train_svm <- function(train_data) {
-  svm(Kingdom ~ ., data = train_data, kernel = "radial")
-}
-
 svm_results <- train_and_evaluate("Support Vector Machine (SVM)", train_data, test_data, train_svm)
 
 # Determine the best model
