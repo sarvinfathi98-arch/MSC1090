@@ -1,8 +1,19 @@
-# Load required libraries
-library(caret)  # For training models and cross-validation
-library(rpart)  # For decision tree model
-library(class)  # For kNN
-library(e1071)  # For SVM
+source("Codon.Utilities.R")
+
+# Function to check and install required packages
+check_and_install_packages <- function(packages) {
+  for (pkg in packages) {
+    if (!require(pkg, character.only = TRUE)) {
+      cat(paste("Package", pkg, "not found. Installing...\n"))
+      install.packages(pkg, dependencies = TRUE, repos = "https://cran.rstudio.com/")
+      library(pkg, character.only = TRUE)
+    }
+  }
+}
+
+# List of required packages
+required_packages <- c("caret", "rpart", "class", "e1071")
+check_and_install_packages(required_packages)
 
 # Check if the command-line argument is provided
 args <- commandArgs(trailingOnly = TRUE)
@@ -31,6 +42,11 @@ split_data <- function(data, test_size = 0.2) {
   train_indices <- createDataPartition(data$Kingdom, p = 1 - test_size, list = FALSE)
   train_data <- data[train_indices, ]
   test_data <- data[-train_indices, ]
+  
+  # Ensure 'Kingdom' is a factor
+  train_data$Kingdom <- as.factor(train_data$Kingdom)
+  test_data$Kingdom <- as.factor(test_data$Kingdom)
+  
   return(list(train = train_data, test = test_data))
 }
 
@@ -51,10 +67,12 @@ train_and_evaluate <- function(model_name, train_data, test_data, model_function
   return(list(model = model, accuracy = accuracy))
 }
 
-# Train Decision Tree model
 train_decision_tree <- function(train_data) {
-  rpart(Kingdom ~ ., data = train_data, method = "class")
+  train_control <- trainControl(method = "cv", number = 10)
+  train(Kingdom ~ ., data = train_data, method = "rpart", trControl = train_control, 
+        tuneLength = 50)  # Allows tuning of the cp parameter
 }
+
 
 decision_tree_results <- train_and_evaluate("Decision Tree", train_data, test_data, train_decision_tree)
 
