@@ -29,13 +29,6 @@ test_data <- split$test
 
 cat("Data has been split into training and testing sets.\n")
 
-train_decision_tree <- function(train_data) {
-  train_control <- trainControl(method = "cv", number = 10)
-  train(Kingdom ~ ., data = train_data, method = "rpart", trControl = train_control, 
-        tuneLength = 50)  # Allows tuning of the cp parameter
-}
-
-
 decision_tree_results <- train_and_evaluate("Decision Tree", train_data, test_data, train_decision_tree)
 
 # Train kNN model with cross-validation

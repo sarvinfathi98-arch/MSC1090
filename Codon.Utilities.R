@@ -68,3 +68,12 @@ train_and_evaluate <- function(model_name, train_data, test_data, model_function
   cat(paste(model_name, "accuracy:", accuracy, "\n"))
   return(list(model = model, accuracy = accuracy))
 }
+
+#Function to train decision tree using cross-validation to avoid overfitting.
+train_decision_tree <- function(train_data) {
+  train_control <- trainControl(method = "cv", number = 10)
+  train(Kingdom ~ ., data = train_data, method = "rpart", trControl = train_control, 
+        tuneLength = 50)  # Allows tuning of the cp parameter
+}
+
+
