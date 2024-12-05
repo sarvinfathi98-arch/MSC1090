@@ -1,9 +1,8 @@
-# Sarvin Fathi Daneshvar
-# Assignment 11 Main script
-
-# Load utility functions
-source("Codon.Utilities.R")
-
+# Load required libraries
+library(caret)  # For training models and cross-validation
+library(rpart)  # For decision tree model
+library(class)  # For kNN
+library(e1071)  # For SVM
 
 # Check if the command-line argument is provided
 args <- commandArgs(trailingOnly = TRUE)
@@ -18,10 +17,66 @@ data_file <- args[1]
 if (!file.exists(data_file)) {
   stop(paste("The file does not exist:", data_file))
 }
-  
+
 # Load and prepare the data
 tryCatch({
-  prepared_data <- cluster_preparation(data_file)
+  prepared_data <- data_preparation(data_file)
 }, error = function(e) {
   stop(paste("Error in data preparation:", e$message))
 })
+
+# Function to split data into training and testing sets
+split_data <- function(data, test_size = 0.2) {
+  set.seed(123)  # For reproducibility
+  train_indices <- createDataPartition(data$Kingdom, p = 1 - test_size, list = FALSE)
+  train_data <- data[train_indices, ]
+  test_data <- data[-train_indices, ]
+  return(list(train = train_data, test = test_data))
+}
+
+# Split the data
+split <- split_data(prepared_data)
+train_data <- split$train
+test_data <- split$test
+
+cat("Data has been split into training and testing sets.\n")
+
+# Function to train and evaluate a model
+train_and_evaluate <- function(model_name, train_data, test_data, model_function, ...) {
+  cat(paste("Training the", model_name, "model...\n"))
+  model <- model_function(train_data, ...)
+  predictions <- predict(model, newdata = test_data)
+  accuracy <- sum(predictions == test_data$Kingdom) / nrow(test_data)
+  cat(paste(model_name, "accuracy:", accuracy, "\n"))
+  return(list(model = model, accuracy = accuracy))
+}
+
+# Train Decision Tree model
+train_decision_tree <- function(train_data) {
+  rpart(Kingdom ~ ., data = train_data, method = "class")
+}
+
+decision_tree_results <- train_and_evaluate("Decision Tree", train_data, test_data, train_decision_tree)
+
+# Train kNN model with cross-validation
+train_knn <- function(train_data, k = 3) {
+  train_control <- trainControl(method = "cv", number = 5)
+  train(Kingdom ~ ., data = train_data, method = "knn", tuneGrid = data.frame(k = k), trControl = train_control)
+}
+
+knn_results <- train_and_evaluate("k-Nearest Neighbors (kNN)", train_data, test_data, train_knn)
+
+# Train SVM model
+train_svm <- function(train_data) {
+  svm(Kingdom ~ ., data = train_data, kernel = "radial")
+}
+
+svm_results <- train_and_evaluate("Support Vector Machine (SVM)", train_data, test_data, train_svm)
+
+# Determine the best model
+model_accuracies <- c(Decision_Tree = decision_tree_results$accuracy,
+                      kNN = knn_results$accuracy,
+                      SVM = svm_results$accuracy)
+best_model <- names(which.max(model_accuracies))
+
+cat(paste("The model with the highest accuracy is:", best_model, "\n"))
