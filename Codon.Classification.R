@@ -29,16 +29,6 @@ test_data <- split$test
 
 cat("Data has been split into training and testing sets.\n")
 
-# Function to train and evaluate a model
-train_and_evaluate <- function(model_name, train_data, test_data, model_function, ...) {
-  cat(paste("Training the", model_name, "model...\n"))
-  model <- model_function(train_data, ...)
-  predictions <- predict(model, newdata = test_data)
-  accuracy <- sum(predictions == test_data$Kingdom) / nrow(test_data)
-  cat(paste(model_name, "accuracy:", accuracy, "\n"))
-  return(list(model = model, accuracy = accuracy))
-}
-
 train_decision_tree <- function(train_data) {
   train_control <- trainControl(method = "cv", number = 10)
   train(Kingdom ~ ., data = train_data, method = "rpart", trControl = train_control, 

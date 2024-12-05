@@ -58,3 +58,13 @@ split_data <- function(data, test_size = 0.2) {
   
   return(list(train = train_data, test = test_data))
 }
+
+# Function to train and evaluate a model
+train_and_evaluate <- function(model_name, train_data, test_data, model_function, ...) {
+  cat(paste("Training the", model_name, "model...\n"))
+  model <- model_function(train_data, ...)
+  predictions <- predict(model, newdata = test_data)
+  accuracy <- sum(predictions == test_data$Kingdom) / nrow(test_data)
+  cat(paste(model_name, "accuracy:", accuracy, "\n"))
+  return(list(model = model, accuracy = accuracy))
+}
