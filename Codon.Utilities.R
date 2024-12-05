@@ -44,3 +44,17 @@ data_preparation <- function(data_file) {
   
   return(result_data)
 }
+
+# Function to split data into training and testing sets
+split_data <- function(data, test_size = 0.2) {
+  set.seed(123)  # For reproducibility
+  train_indices <- createDataPartition(data$Kingdom, p = 1 - test_size, list = FALSE)
+  train_data <- data[train_indices, ]
+  test_data <- data[-train_indices, ]
+  
+  # Ensure 'Kingdom' is a factor
+  train_data$Kingdom <- as.factor(train_data$Kingdom)
+  test_data$Kingdom <- as.factor(test_data$Kingdom)
+  
+  return(list(train = train_data, test = test_data))
+}
