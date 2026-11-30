@@ -1,0 +1,35 @@
+commit 3f848651c8ad60b073e77d66e33f3b08811bd202
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 14 18:59:04 2024 -0500
+
+    adding the code for ancova test
+
+commit f7fecc161bb7405a9e308929a0f05d809f42ff95
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 14 18:39:38 2024 -0500
+
+    adding the code for chi-squared test
+
+commit d13c1aed3d497991ca491bf3998c96ddd15eb2b0
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 14 18:31:01 2024 -0500
+
+    adding the code logistic regression and anova tests
+
+commit bf747e0b6b4bf7a38812032f64cf9ab84336ff07
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 14 18:00:55 2024 -0500
+
+    Adding the functions to calculate statistics for different columns.
+
+commit 5a380a348e179b36a07782c57acbd895b849cad8
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 14 17:52:54 2024 -0500
+
+    implementing read structure
+
+commit d3f1e57280ba431f58300294efcca01f04958c8a
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 14 17:42:23 2024 -0500
+
+    initializing the files
