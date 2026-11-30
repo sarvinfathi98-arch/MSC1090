@@ -1,0 +1,47 @@
+commit 5b0992b48a4870cf73d3492342d534d2ef169a5d
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 19:13:50 2024 -0400
+
+    adding some comments to analysis
+
+commit 8528a14399730b14c5cb470ccaa29935d85f740f
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 19:12:42 2024 -0400
+
+    Adding some comments to utilities
+
+commit fa68d8f69a0b71d6a10e5c59c72bfc23d86f644a
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 19:08:55 2024 -0400
+
+    changing the function name in utilities \n Adding the analysis script
+
+commit d073700f83c0aad1462091bb6124be266bd554a5
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 18:43:07 2024 -0400
+
+    Adding the function for 1D
+
+commit 171328c2adf53b5e8a470f88beba0acd6b23f435
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 18:42:34 2024 -0400
+
+    Adding the function for 1C
+
+commit b29b73d807d928ea1c38c06f059bc01735f47fdb
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 18:34:28 2024 -0400
+
+    modifying the function for sampling
+
+commit 42bf79e7b35183fe1190e4ad4a48bbe1d391cec6
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 18:32:13 2024 -0400
+
+    modifying the function for sampling to take in the parent genes
+
+commit d7c12fc50c080028361d3e29af5febe761c43a8f
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 17 18:19:15 2024 -0400
+
+    Adding functions for sections 1A and 1B to create the base dataframes and sample
