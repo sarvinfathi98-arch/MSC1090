@@ -1,0 +1,59 @@
+commit ea40ab7898cb74b898cb6a90a5d43bedd6a6df6b
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:37:30 2024 -0500
+
+    Adding SVM Trainer
+
+commit bc5c691d3d2d28ecf1561ff1216e44c86499f7ce
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:37:14 2024 -0500
+
+    adding KNN Trainer
+
+commit 28189d853f677e55edfe685a2ec9d57038de51c0
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:36:59 2024 -0500
+
+    adding DT trainer
+
+commit c7dc2a5f389550efe2750cac27ff5495b5fdab0b
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:34:59 2024 -0500
+
+    moving model evaluator to utilities
+
+commit 7ebc7a3ec46bc2ce70c08c7ba539efbfa12a252d
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:34:32 2024 -0500
+
+    Adding data splitter to utilities
+
+commit adc944f1514ab21c91c0a94104b92e47c67384c1
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:33:06 2024 -0500
+
+    moving package loaders to utilities
+
+commit 563c437b28e94feefecb3c2035b2cb1cd664afce
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:31:50 2024 -0500
+
+    Fixing parameter name issue
+
+commit e398960970702a3f78288522e88822d507e8b3cc
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:31:36 2024 -0500
+
+    fixing the package loading issue
+
+commit 4ecc911e09684906aaaa7961cf7ccb33edd31b70
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:19:44 2024 -0500
+
+    Initial try
+
+commit fe99c1b2acaf18884669ed32f4c052236ce5b5fd
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Dec 5 18:14:27 2024 -0500
+
+    adding the main and utility script
