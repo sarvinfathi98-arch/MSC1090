@@ -1,0 +1,71 @@
+commit 4a42d6032abe192c349f95cacb88b1bff1a8a4f1
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 21:29:21 2024 -0500
+
+    removing previous utility script
+
+commit 2aca564adbe52e36c40e0f915b6962799df872e8
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 21:28:59 2024 -0500
+
+    renaming the utility script
+
+commit fabbd96738a3481a261b926d6f40d68a7371cbd3
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 21:27:10 2024 -0500
+
+    updating the main script with descriptions
+
+commit 594f1f7f67c326c2cd048194543033d91c7fc5e9
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 21:26:31 2024 -0500
+
+    adding functions descriptions
+
+commit d5f5957d4e5e74e6d6a1d94dc0abd5af8fb1f262
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 21:24:24 2024 -0500
+
+    fixing point size in plot2
+
+commit 2102f38d87ce05b80779494648aafe9e78278f2a
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 21:21:02 2024 -0500
+
+    adding centroids to the plot
+
+commit d5d12a57f1d7a76adec6dc1b3cc7a6cc007a7c73
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 20:36:42 2024 -0500
+
+    add code for basic plot 2
+
+commit 78967b5501184dd7e3965f41519d2d433a0e3d78
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 20:28:32 2024 -0500
+
+    reducing the size of points for better readability
+
+commit fd6fb74391c23616cf01256fbdb04388a043d7d2
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 20:28:11 2024 -0500
+
+    adding the function for plot1
+
+commit 38fda0de6c6c4c38893604687685972737f6e0ea
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 19:56:24 2024 -0500
+
+    building the main script to read the data and take input from CLI and call the corresponding function
+
+commit 937baf732eb951a344ee3cba4628685c8ac02129
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 19:55:39 2024 -0500
+
+    Adding the functions needed for reading the file and validating the args
+
+commit 5a81d02e5f38bf4ebffc916c12f565c42e3b46bc
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Nov 21 19:46:03 2024 -0500
+
+    Adding empty files and data
