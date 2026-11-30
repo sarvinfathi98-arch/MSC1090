@@ -1,0 +1,29 @@
+commit da0e17d2644101d79cc39abd05192c640d9cea6a
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 31 14:02:00 2024 -0400
+
+    Adding name and script descriptions
+
+commit d810766f02a1f8f6207e4fe5a269188b59822f31
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 31 13:57:34 2024 -0400
+
+    Implemented the task handling functions and the if structure
+
+commit 9bd48290ea8e51c7a1357870a64040c3d5e88ab1
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 31 13:41:53 2024 -0400
+
+    Added the function to plot the data and determine if it is bivariate normal
+
+commit f83dc452c3071e9615d40607f8ddaa7f817153c9
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 31 12:50:19 2024 -0400
+
+    Add the functions to get the input from terminal and also perform the frequency analysis
+
+commit 0b17498ab44e3d53e118ca1a61ac62681b088bea
+Author: Sarvin Fathi Daneshvar <sarvinfathidaneshvar@sarvins-air.home>
+Date:   Thu Oct 31 12:45:08 2024 -0400
+
+    adding empty files for the main and utilities
